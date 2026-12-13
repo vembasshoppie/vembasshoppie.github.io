@@ -1,0 +1,122 @@
+/* Vembas Shoppie Style Notes - single stylesheet, no external assets */
+:root{
+  --plum:#7a1f4b;
+  --plum-dark:#5c1638;
+  --plum-soft:#f7e9f0;
+  --ink:#241c22;
+  --ink-soft:#574a53;
+  --line:#e7d9e1;
+  --gold:#b8862b;
+  --bg:#fdfbfc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(36,28,34,.06),0 10px 28px rgba(122,31,75,.07);
+  --maxw:1140px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;color:var(--plum-dark);margin:0 0 .5em}
+h1{font-size:1.95rem}
+h2{font-size:1.32rem;margin-top:1.6em}
+h3{font-size:1.06rem;margin-top:0}
+p{margin:0 0 1em}
+a{color:var(--plum);text-decoration:underline;text-underline-offset:2px}
+a:hover{color:var(--plum-dark)}
+a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--plum);color:#fff;padding:10px 16px;z-index:20}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:10;background:rgba(253,251,252,.94);
+  backdrop-filter:saturate(160%) blur(8px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--plum-dark)}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(140deg,var(--plum),var(--plum-dark));color:#fff;
+  font-family:Georgia,serif;font-size:1.2rem}
+.brand-text{font-family:Georgia,serif;font-size:1.06rem;font-weight:700;letter-spacing:.2px}
+.brand-text em{display:block;font-style:normal;font-size:.72rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-soft);font-family:"Segoe UI",Arial,sans-serif}
+.site-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.site-nav a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;
+  color:var(--ink-soft);font-size:.94rem}
+.site-nav a:hover{background:var(--plum-soft);color:var(--plum-dark)}
+.site-nav a.on{background:var(--plum);color:#fff}
+
+/* banner */
+.banner{padding:40px 20px 26px;max-width:var(--maxw);margin:0 auto}
+.crumbs ol{list-style:none;display:flex;gap:8px;margin:0 0 14px;padding:0;font-size:.85rem;color:var(--ink-soft)}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.kicker{margin:0 0 10px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.banner h1{max-width:22ch}
+.lede{max-width:62ch;color:var(--ink-soft);font-size:1.06rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;background:linear-gradient(140deg,var(--plum),var(--plum-dark));
+  color:#fff;text-decoration:none;font-weight:600}
+.btn.ghost{background:#fff;color:var(--plum-dark);border:1px solid var(--line)}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:38px;
+  max-width:var(--maxw);margin:0 auto;padding:6px 20px 50px}
+article section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin:0 0 20px;box-shadow:var(--shadow)}
+article section p:last-child{margin-bottom:0}
+aside{background:linear-gradient(180deg,#fff,var(--plum-soft));border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px;align-self:start;position:sticky;top:86px;box-shadow:var(--shadow)}
+aside h2{font-size:1.02rem;margin-top:0}
+aside h2+ul{margin-top:-.3em}
+aside h2~h2{margin-top:1.3em}
+ul.pills,ul.ticks{list-style:none;margin:0 0 1em;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+ul.pills li a,ul.pills li{display:block;padding:6px 12px;border-radius:999px;background:#fff;
+  border:1px solid var(--line);font-size:.9rem;text-decoration:none;color:var(--plum-dark)}
+ul.ticks{display:block}
+ul.ticks li{position:relative;padding-left:24px;margin-bottom:8px;font-size:.94rem;color:var(--ink-soft)}
+ul.ticks li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--gold);font-weight:700}
+
+/* cards */
+.cards{list-style:none;margin:1.2em 0 0;padding:0;display:grid;gap:14px;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.cards li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:10px;padding:14px 16px;transition:transform .18s ease,box-shadow .18s ease}
+.cards li:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.cards p{margin:0;font-size:.94rem;color:var(--ink-soft)}
+
+/* details */
+details{border-top:1px solid var(--line);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;color:var(--plum-dark)}
+details p{margin:.7em 0 0;color:var(--ink-soft)}
+
+/* footer */
+.site-foot{margin-top:30px;background:#2a1620;color:#e9dbe3}
+.foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px;padding:38px 20px 22px}
+.site-foot h2{margin-top:0;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.site-foot p,.site-foot li{font-size:.9rem;color:#cbb6c1}
+.site-foot ul{list-style:none;margin:0;padding:0}
+.site-foot li{margin-bottom:7px}
+.site-foot a{color:#f0dbe6}
+.foot-note{margin:0;padding:0 20px 30px;font-size:.82rem;color:#a98c9b;max-width:var(--maxw)}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:24px}
+  aside{position:static}
+  .foot-in{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .head-in{gap:8px}
+  .brand-text{clip-path:inset(50%);position:absolute}
+  .brand-mark{width:34px;height:34px}
+  .site-nav ul{flex-wrap:nowrap}
+  .site-nav a{padding:8px 6px;font-size:.84rem}
+  h1{font-size:1.55rem}
+  .foot-in{grid-template-columns:1fr}
+  .banner{padding:26px 20px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
